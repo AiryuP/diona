@@ -9,16 +9,16 @@ export function useWinManager() {
         window.api.minimizeWindow();
     }
 
-    function maximizeWindow() {
+    function maximizeWindow() { 
+        console.log('isMaximized',isMaximized.value);
         window.api.maximizeWindow();
+        console.log('isMaximized',isMaximized.value);
     }
 
     onMounted(async () =>{
         await nextTick();
         isMaximized.value = await window.api.isWindowMaximized();
-        window.api.onWindowMaximized((_isMaximized:boolean) => {
-            isMaximized.value = _isMaximized;
-        })
+        window.api.onWindowMaximized((_isMaximized:boolean) =>  isMaximized.value = _isMaximized );
     })
 
     return {
