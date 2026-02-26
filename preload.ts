@@ -8,7 +8,7 @@ const api:WindowApi = {
     minimizeWindow: () => ipcRenderer.send(IPC_EVENTS.MINIMIZE_WINDOW),
     maximizeWindow: () => ipcRenderer.send(IPC_EVENTS.MAXIMIZE_WINDOW),
     onWindowMaximized: (callback: (isMaximized: boolean) => void) => ipcRenderer.
-    on(IPC_EVENTS.WINDOW_MAXIMIZED+'back', (_, isMaximized) => callback(isMaximized)),
+    on(IPC_EVENTS.MAXIMIZE_WINDOW+'back', (_, isMaximized) => callback(isMaximized)),
     isWindowMaximized: () => ipcRenderer.invoke(IPC_EVENTS.IS_WINDOW_MAXIMIZED),
 }
 

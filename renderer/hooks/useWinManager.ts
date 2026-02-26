@@ -1,32 +1,30 @@
 export function useWinManager() {
-    const isMaximized = ref(false)
+  const isMaximized = ref(false)
 
-    function closeWindow() {
-        window.api.closeWindow();
-    }
+  function closeWindow() {
+    window.api.closeWindow();
+  }
 
-    function minimizeWindow() {
-        window.api.minimizeWindow();
-    }
+  function minimizeWindow() {
+    window.api.minimizeWindow();
+  }
 
-    function maximizeWindow() { 
-        console.log('isMaximized',isMaximized.value);
-        window.api.maximizeWindow();
-        console.log('isMaximized',isMaximized.value);
-    }
+  function maximizeWindow() {
+    window.api.maximizeWindow();
+  }
 
-    onMounted(async () =>{
-        await nextTick();
-        isMaximized.value = await window.api.isWindowMaximized();
-        window.api.onWindowMaximized((_isMaximized:boolean) =>  isMaximized.value = _isMaximized );
-    })
+  onMounted(async () => {
+    await nextTick();
+    isMaximized.value = await window.api.isWindowMaximized();
+    window.api.onWindowMaximized((_isMaximized: boolean) => isMaximized.value = _isMaximized);
+  })
 
-    return {
-        isMaximized,
-        closeWindow,
-        minimizeWindow,
-        maximizeWindow,
-    }
-}
+  return {
+    isMaximized,
+    closeWindow,
+    minimizeWindow,
+    maximizeWindow
+  }
+};
 
 export default useWinManager;
